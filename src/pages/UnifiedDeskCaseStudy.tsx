@@ -85,6 +85,7 @@ function ScalingDiagram() {
 export default function UnifiedDeskCaseStudy() {
   return (
     <CaseStudyLayout
+      about="Case study of an internal tool at Bosch"
       title="Unified Desk: one front door for five platforms"
       intro={
         <p>

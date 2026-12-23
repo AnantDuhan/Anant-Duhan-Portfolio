@@ -10,7 +10,8 @@ const NAV = [
 const gutter = 'px-[clamp(18px,5vw,88px)]'
 const textLink = 'underline decoration-[1.5px] underline-offset-[0.2em] hover:text-amber'
 
-export function CaseStudyLayout({ title, intro, stack, next, children }: {
+export function CaseStudyLayout({ about, title, intro, stack, next, children }: {
+  about: string
   title: string
   intro: ReactNode
   stack: string[]
@@ -37,7 +38,7 @@ export function CaseStudyLayout({ title, intro, stack, next, children }: {
 
       <main className={`pb-20 pt-10 lg:pt-20 ${gutter}`}>
         <article className="mx-auto max-w-5xl">
-          <p className="mb-4 text-soft">Case study of an internal tool at Bosch</p>
+          <p className="mb-4 text-soft">{about}</p>
           <h1 className="max-w-4xl text-balance font-display text-[clamp(38px,5.4vw,72px)] leading-[1.04]">{title}</h1>
           <div className="mt-8 max-w-2xl text-pretty text-[20px] leading-[1.55]">{intro}</div>
 
@@ -69,4 +70,12 @@ export function Section({ title, children }: { title: string; children: ReactNod
 
 export function Code({ children }: { children: ReactNode }) {
   return <code className="rounded bg-deep px-1.5 py-0.5 font-mono text-[0.86em]">{children}</code>
+}
+
+export function CodeBlock({ children }: { children: string }) {
+  return (
+    <pre className="max-w-3xl overflow-x-auto rounded-[14px] bg-deep p-4 font-mono text-[15px] leading-[1.65] sm:p-6">
+      <code>{children}</code>
+    </pre>
+  )
 }

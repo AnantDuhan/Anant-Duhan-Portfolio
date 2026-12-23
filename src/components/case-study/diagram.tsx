@@ -5,14 +5,17 @@ const MarkerContext = createContext('arrow')
 // An outline in the background colour, so a dashed line behind a label doesn't run through it.
 const halo = 'stroke-deep stroke-[6px] [paint-order:stroke] [stroke-linejoin:round]'
 
-export function Diagram({ title, desc, viewBox, minWidth = 720, caption, children }: {
-  title: string; desc: string; viewBox: string; minWidth?: number; caption?: ReactNode; children: ReactNode
+/** Too wide for a phone, so it scrolls sideways there. `start` is where it opens: 0 is the left edge, 0.5 the middle. */
+export function Diagram({ title, desc, viewBox, minWidth = 720, start = 0, caption, children }: {
+  title: string; desc: string; viewBox: string; minWidth?: number; start?: number; caption?: ReactNode
+  children: ReactNode
 }) {
   const raw = useId()
   const id = `d${raw.replace(/[^a-zA-Z0-9]/g, '')}`
   return (
     <figure className="my-10">
-      <div className="overflow-x-auto rounded-[14px] bg-deep p-4 sm:p-6">
+      <div className="overflow-x-auto rounded-[14px] bg-deep p-4 sm:p-6"
+        ref={box => { if (box) box.scrollLeft = (box.scrollWidth - box.clientWidth) * start }}>
         <svg viewBox={viewBox} style={{ minWidth }} className="w-full h-auto font-sans" role="img"
           aria-labelledby={`${id}-t ${id}-d`}>
           <title id={`${id}-t`}>{title}</title>
@@ -25,7 +28,9 @@ export function Diagram({ title, desc, viewBox, minWidth = 720, caption, childre
           <MarkerContext.Provider value={`${id}-arrow`}>{children}</MarkerContext.Provider>
         </svg>
       </div>
-      {caption && <figcaption className="mt-3 text-[16px] text-soft">{caption}</figcaption>}
+      <figcaption className="mt-3 text-[16px] text-soft">
+        <span className="md:hidden">Swipe to see the rest. </span>{caption}
+      </figcaption>
     </figure>
   )
 }

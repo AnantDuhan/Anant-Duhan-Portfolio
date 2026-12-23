@@ -15,6 +15,8 @@ A house in Bangalore at night, with its front wall cut away. Each room is someth
 | MAISON | Press both buyers at once and see who got the last lamp. | Atomic stock holds |
 | Kitchen | Push the lever for a real [toastcraft](https://www.npmjs.com/package/toastcraft) toast. | My notification library |
 
+Three case studies go further, with diagrams: [MAISON](https://anantduhan.netlify.app/case-studies/maison), [Unified Desk](https://anantduhan.netlify.app/case-studies/unified-desk) and [FossLens](https://anantduhan.netlify.app/case-studies/fosslens).
+
 ## Run it
 
 ```bash

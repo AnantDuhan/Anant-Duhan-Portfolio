@@ -77,6 +77,7 @@ function OnboardingSequence() {
 export default function FossLensCaseStudy() {
   return (
     <CaseStudyLayout
+      about="Case study of an internal tool at Bosch"
       title="FossLens: onboarding 1,500+ repositories into vulnerability scanning"
       intro={
         <p>
@@ -87,7 +88,7 @@ export default function FossLensCaseStudy() {
         </p>
       }
       stack={['Node.js', 'LeanIX API', 'GitHub API', 'FossLens API', 'Dependency-Track', 'YAML', 'Handlebars', 'SMTP']}
-      next={{ label: 'Unified Desk: one front door for five platforms', href: '/case-studies/unified-desk' }}>
+      next={{ label: 'MAISON: selling the last lamp once', href: '/case-studies/maison' }}>
 
       <OverviewDiagram />
 
