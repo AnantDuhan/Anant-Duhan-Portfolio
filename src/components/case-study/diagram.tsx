@@ -2,27 +2,30 @@ import { createContext, useContext, useId, type ReactNode } from 'react'
 
 const MarkerContext = createContext('arrow')
 
+// An outline in the background colour, so a dashed line behind a label doesn't run through it.
+const halo = 'stroke-deep stroke-[6px] [paint-order:stroke] [stroke-linejoin:round]'
+
 export function Diagram({ title, desc, viewBox, minWidth = 720, caption, children }: {
   title: string; desc: string; viewBox: string; minWidth?: number; caption?: ReactNode; children: ReactNode
 }) {
   const raw = useId()
   const id = `d${raw.replace(/[^a-zA-Z0-9]/g, '')}`
   return (
-    <figure className="my-10 lg:-mx-24">
-      <div className="overflow-x-auto rounded-2xl border border-gray-100 dark:border-dark-border bg-gray-50 dark:bg-dark-bg2 p-4">
+    <figure className="my-10">
+      <div className="overflow-x-auto rounded-[14px] bg-deep p-4 sm:p-6">
         <svg viewBox={viewBox} style={{ minWidth }} className="w-full h-auto font-sans" role="img"
           aria-labelledby={`${id}-t ${id}-d`}>
           <title id={`${id}-t`}>{title}</title>
           <desc id={`${id}-d`}>{desc}</desc>
           <defs>
             <marker id={`${id}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M 0 0 L 10 5 L 0 10 z" className="fill-gray-400 dark:fill-gray-500" />
+              <path d="M 0 0 L 10 5 L 0 10 z" className="fill-soft" />
             </marker>
           </defs>
           <MarkerContext.Provider value={`${id}-arrow`}>{children}</MarkerContext.Provider>
         </svg>
       </div>
-      {caption && <figcaption className="text-xs text-gray-500 mt-3">{caption}</figcaption>}
+      {caption && <figcaption className="mt-3 text-[16px] text-soft">{caption}</figcaption>}
     </figure>
   )
 }
@@ -34,12 +37,12 @@ export function Box({ x, y, w, h = 64, title, sub, accent = false }: {
   return (
     <g>
       <rect x={x} y={y} width={w} height={h} rx={12} strokeWidth={1.5}
-        className={accent ? 'fill-accent/10 stroke-accent' : 'fill-white dark:fill-dark-surface stroke-gray-300 dark:stroke-dark-border2'} />
+        className={accent ? 'fill-accent/15 stroke-accent' : 'fill-ground stroke-soft/40'} />
       <text x={x + w / 2} y={sub ? cy - 4 : cy + 5} textAnchor="middle"
-        className="fill-gray-900 dark:fill-white text-[14px] font-semibold">{title}</text>
+        className="fill-cream text-[16px] font-bold">{title}</text>
       {sub && (
         <text x={x + w / 2} y={cy + 15} textAnchor="middle"
-          className="fill-gray-500 dark:fill-gray-400 text-[11px]">{sub}</text>
+          className="fill-soft text-[13px]">{sub}</text>
       )}
     </g>
   )
@@ -53,9 +56,9 @@ export function Arrow({ d, label, lx, ly, dashed = false, anchor = 'middle' }: {
     <g>
       <path d={d} fill="none" strokeWidth={1.5} markerEnd={`url(#${marker})`}
         strokeDasharray={dashed ? '5 4' : undefined}
-        className="stroke-gray-400 dark:stroke-gray-500" />
+        className="stroke-soft/70" />
       {label && (
-        <text x={lx} y={ly} textAnchor={anchor} className="fill-gray-500 dark:fill-gray-400 text-[11px]">{label}</text>
+        <text x={lx} y={ly} textAnchor={anchor} className={`fill-soft text-[13px] ${halo}`}>{label}</text>
       )}
     </g>
   )
@@ -68,7 +71,7 @@ export function Lifeline({ x, label, sub, bottom, accent = false }: {
   return (
     <g>
       <line x1={x} y1={68} x2={x} y2={bottom} strokeDasharray="4 5" strokeWidth={1}
-        className="stroke-gray-300 dark:stroke-dark-border2" />
+        className="stroke-soft/40" />
       <Box x={x - 80} y={16} w={160} h={52} title={label} sub={sub} accent={accent} />
     </g>
   )
@@ -86,5 +89,5 @@ export function Message({ from, to, y, label, dashed = false }: {
 }
 
 export function Note({ x, y, children }: { x: number; y: number; children: string }) {
-  return <text x={x} y={y} className="fill-accent text-[11px] font-medium">{children}</text>
+  return <text x={x} y={y} className={`fill-accent text-[13px] font-medium ${halo}`}>{children}</text>
 }

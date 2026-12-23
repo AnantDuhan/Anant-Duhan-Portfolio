@@ -8,7 +8,7 @@ function OverviewDiagram() {
       desc="Onboarding: the automation reads application details from LeanIX and repositories and fosslens.yml from GitHub, then registers applications in FossLens, triggers scans and assigns owners, writing the product URL back to fosslens.yml. Notifications: a notifier fetches findings from Dependency-Track, diffs dated snapshots and emails new findings to each project's owner."
       viewBox="0 0 780 380" minWidth={680}
       caption="Simplified. Internal hostnames and service names are omitted.">
-      <text x={20} y={22} className="fill-gray-500 dark:fill-gray-400 text-[12px] font-semibold">Onboarding</text>
+      <text x={20} y={22} className="fill-soft text-[15px] font-bold">Onboarding</text>
       <Box x={20}  y={36}  w={170} title="LeanIX" sub="apps · managers · properties" />
       <Box x={20}  y={130} w={170} title="GitHub" sub="repos · fosslens.yml" />
       <Box x={280} y={83}  w={190} title="Onboarding automation" sub="Node.js" accent />
@@ -16,12 +16,12 @@ function OverviewDiagram() {
       <Arrow d="M190 68 L235 68 L235 108 L276 108" />
       <Arrow d="M190 162 L235 162 L235 122 L276 122" />
       <Arrow d="M330 147 L330 218 L105 218 L105 198" dashed />
-      <text x={120} y={211} className="fill-gray-500 dark:fill-gray-400 text-[11px]">writes product_url back</text>
+      <text x={120} y={211} className="fill-soft text-[13px]">writes product_url back</text>
       <Arrow d="M470 115 L596 115" label="register · scan · owner" lx={533} ly={105} />
 
-      <line x1={20} y1={250} x2={760} y2={250} strokeDasharray="4 5" className="stroke-gray-300 dark:stroke-dark-border2" />
+      <line x1={20} y1={250} x2={760} y2={250} strokeDasharray="4 5" className="stroke-soft/40" />
 
-      <text x={20} y={278} className="fill-gray-500 dark:fill-gray-400 text-[12px] font-semibold">Notifications</text>
+      <text x={20} y={278} className="fill-soft text-[15px] font-bold">Notifications</text>
       <Box x={20}  y={292} w={170} title="Dependency-Track" sub="projects · findings" />
       <Box x={280} y={292} w={190} title="Notifier" sub="dated snapshot + diff" accent />
       <Box x={600} y={292} w={160} title="Project owners" sub="new findings only" />
@@ -52,14 +52,14 @@ function OnboardingSequence() {
 
       {/* alt frame */}
       <rect x={20} y={206} width={890} height={196} rx={8} fill="none" strokeWidth={1}
-        className="stroke-gray-300 dark:stroke-dark-border2" />
+        className="stroke-soft/40" />
       <rect x={20} y={206} width={40} height={20} rx={4} className="fill-accent/15" />
-      <text x={40} y={220} textAnchor="middle" className="fill-accent text-[11px] font-semibold">alt</text>
-      <text x={70} y={221} className="fill-gray-500 dark:fill-gray-400 text-[11px]">[already onboarded]</text>
+      <text x={40} y={220} textAnchor="middle" className="fill-accent text-[13px] font-bold">alt</text>
+      <text x={70} y={221} className="fill-soft text-[13px]">[already onboarded]</text>
       <Message from={A} to={G} y={250} label="list repositories" />
       <Message from={A} to={F} y={280} label="add missing repositories (update)" />
-      <line x1={20} y1={298} x2={910} y2={298} strokeDasharray="4 5" className="stroke-gray-300 dark:stroke-dark-border2" />
-      <text x={70} y={314} className="fill-gray-500 dark:fill-gray-400 text-[11px]">[not onboarded]</text>
+      <line x1={20} y1={298} x2={910} y2={298} strokeDasharray="4 5" className="stroke-soft/40" />
+      <text x={70} y={314} className="fill-soft text-[13px]">[not onboarded]</text>
       <Note x={A + 10} y={336}>eligible? license compliance = Automated AND onboarding: required</Note>
       <Message from={A} to={F} y={364} label="register app (LeanIX name; split by delivery model)" />
       <Message from={F} to={A} y={390} label="product_url" dashed />
@@ -77,7 +77,6 @@ function OnboardingSequence() {
 export default function FossLensCaseStudy() {
   return (
     <CaseStudyLayout
-      eyebrow="// case study · Bosch internal"
       title="FossLens: onboarding 1,500+ repositories into vulnerability scanning"
       intro={
         <p>
@@ -105,34 +104,34 @@ export default function FossLensCaseStudy() {
       <Section title="What the automation handles">
         <ul className="list-disc pl-5 space-y-2">
           <li>
-            <strong className="text-gray-900 dark:text-white">Re-runs are safe.</strong> Every run starts by checking
+            <strong>Re-runs are safe.</strong> Every run starts by checking
             whether the application already exists in FossLens. If it does, only repositories that are missing get
             added, so nothing is registered twice.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">Split registration.</strong> Applications are registered
+            <strong>Split registration.</strong> Applications are registered
             under their LeanIX name, and split into separate registrations when their repositories have different
             delivery models or code separation types.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">Scans start automatically.</strong> A master scan is
+            <strong>Scans start automatically.</strong> A master scan is
             triggered after every onboarding or repository update.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">Exclusions stay in sync.</strong> Changes to exclusions
+            <strong>Exclusions stay in sync.</strong> Changes to exclusions
             in <Code>fosslens.yml</Code> are picked up and applied in FossLens using the application's product URL.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">The repo remembers.</strong> Once registered, the
+            <strong>The repo remembers.</strong> Once registered, the
             FossLens product URL is written back into <Code>fosslens.yml</Code>, linking the repository to its
             FossLens entry.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">Ownership is assigned.</strong> The LeanIX application
+            <strong>Ownership is assigned.</strong> The LeanIX application
             manager becomes the responsible owner in FossLens, so findings have someone accountable.
           </li>
           <li>
-            <strong className="text-gray-900 dark:text-white">Everything is logged.</strong> Every application and
+            <strong>Everything is logged.</strong> Every application and
             repository onboarded or updated is recorded.
           </li>
         </ul>

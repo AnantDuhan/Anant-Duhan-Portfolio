@@ -1,8 +1,16 @@
-import { ArrowLeft } from 'lucide-react'
 import type { ReactNode } from 'react'
 
-export function CaseStudyLayout({ eyebrow, title, intro, stack, next, children }: {
-  eyebrow: string
+const NAV = [
+  { label: 'Work', href: '/#work' },
+  { label: 'Projects', href: '/#projects' },
+  { label: 'Experience', href: '/#experience' },
+  { label: 'Contact', href: '/#contact' },
+]
+
+const gutter = 'px-[clamp(18px,5vw,88px)]'
+const textLink = 'underline decoration-[1.5px] underline-offset-[0.2em] hover:text-amber'
+
+export function CaseStudyLayout({ title, intro, stack, next, children }: {
   title: string
   intro: ReactNode
   stack: string[]
@@ -10,54 +18,55 @@ export function CaseStudyLayout({ eyebrow, title, intro, stack, next, children }
   children: ReactNode
 }) {
   return (
-    <main className="px-6 lg:px-16 pt-32 pb-24">
-      <article className="max-w-3xl mx-auto">
-        <a href="/#projects"
-          className="inline-flex items-center gap-1.5 text-sm text-gray-500 hover:text-accent transition-colors mb-10">
-          <ArrowLeft size={15} aria-hidden="true" /> Back to projects
+    <>
+      <header className={`flex items-center gap-x-7 py-4 ${gutter}`}>
+        <a href="/" className="mr-auto text-[20px] font-bold hover:text-amber">Anant Duhan</a>
+        <nav aria-label="Main" className="hidden gap-[26px] md:flex">
+          {NAV.map(({ label, href }) => (
+            <a key={href} href={href} className="inline-flex min-h-[44px] items-center hover:text-amber hover:underline">
+              {label}
+            </a>
+          ))}
+        </nav>
+        <a href="/resume.pdf"
+          className="inline-flex min-h-[48px] items-center rounded-[10px] border-2 border-cream px-5 text-[17px] font-bold
+            hover:bg-cream hover:text-ground">
+          Resume (PDF)
         </a>
+      </header>
 
-        <p className="font-mono text-xs text-accent tracking-widest mb-3">{eyebrow}</p>
-        <h1 className="text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight text-gray-900 dark:text-white mb-6">
-          {title}
-        </h1>
-        <div className="text-lg text-gray-500 dark:text-gray-400 leading-relaxed">{intro}</div>
+      <main className={`pb-20 pt-10 lg:pt-20 ${gutter}`}>
+        <article className="mx-auto max-w-5xl">
+          <p className="mb-4 text-soft">Case study of an internal tool at Bosch</p>
+          <h1 className="max-w-4xl text-balance font-display text-[clamp(38px,5.4vw,72px)] leading-[1.04]">{title}</h1>
+          <div className="mt-8 max-w-2xl text-pretty text-[20px] leading-[1.55]">{intro}</div>
 
-        <div className="mt-12 space-y-12 text-gray-600 dark:text-gray-300 leading-relaxed">
-          {children}
+          <div className="mt-12 space-y-14">
+            {children}
+            <Section title="Stack">
+              <p>{stack.join(', ')}</p>
+            </Section>
+          </div>
 
-          <Section title="Stack">
-            <div className="flex flex-wrap gap-2">
-              {stack.map(t => (
-                <span key={t} className="font-mono text-xs px-2.5 py-1 rounded-md bg-gray-100 dark:bg-dark-bg3
-                  text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-dark-border">{t}</span>
-              ))}
-            </div>
-          </Section>
-        </div>
-
-        {next && (
-          <a href={next.href}
-            className="mt-16 block rounded-2xl border border-gray-100 dark:border-dark-border p-6
-              hover:border-accent transition-colors">
-            <span className="text-xs text-gray-500 block mb-1">Next case study</span>
-            <span className="font-semibold text-gray-900 dark:text-white">{next.label}</span>
-          </a>
-        )}
-      </article>
-    </main>
+          <p className="mt-16 max-w-2xl border-t-[1.5px] border-cream/25 pt-7">
+            {next && <>Read next: <a href={next.href} className={textLink}>{next.label}</a>, or </>}
+            <a href="/#more" className={textLink}>{next ? 'go back to the house' : 'Back to the house'}</a>.
+          </p>
+        </article>
+      </main>
+    </>
   )
 }
 
 export function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section>
-      <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-3">{title}</h2>
-      <div className="space-y-4">{children}</div>
+      <h2 className="mb-4 max-w-2xl text-balance font-display text-[34px] leading-[1.1]">{title}</h2>
+      <div className="space-y-5 text-pretty [&>p]:max-w-2xl [&>ul]:max-w-2xl">{children}</div>
     </section>
   )
 }
 
 export function Code({ children }: { children: ReactNode }) {
-  return <code className="font-mono text-sm px-1 py-0.5 rounded bg-gray-100 dark:bg-dark-bg3">{children}</code>
+  return <code className="rounded bg-deep px-1.5 py-0.5 font-mono text-[0.86em]">{children}</code>
 }

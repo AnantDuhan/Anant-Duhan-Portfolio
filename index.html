@@ -1,38 +1,318 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Anant Duhan - Software Engineer</title>
-    <meta name="description" content="Anant Duhan, Software Engineer at Bosch Global Software Technologies, working on backend systems, distributed systems and automation." />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anant Duhan, software engineer</title>
+    <meta
+      name="description"
+      content="Anant Duhan is a software engineer at Bosch in Bangalore who builds backend systems with a backup plan. His work, shown as a house you can cut the power to."
+    />
     <meta name="author" content="Anant Duhan" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#24121A" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-    <!-- Open Graph / social previews -->
+    <!-- Link previews -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://anantduhan.netlify.app/" />
-    <meta property="og:title" content="Anant Duhan - Software Engineer" />
-    <meta property="og:description" content="Backend systems, distributed systems and automation. Projects, experience and contact." />
+    <meta property="og:title" content="Anant Duhan, software engineer" />
+    <meta property="og:description" content="I build backend systems with a backup plan. This house has one too, so go on, cut the power." />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Anant Duhan - Software Engineer" />
-    <meta name="twitter:description" content="Backend systems, distributed systems and automation. Projects, experience and contact." />
 
-    <!-- Fonts referenced in tailwind.config.js -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preload" as="image" href="/src/house/pictures/full-night.webp" />
+    <link rel="preload" as="image" href="/src/house/pictures/full-lights.webp" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-    <!-- Apply the theme before first paint to avoid a light/dark flash -->
-    <script>
-      try {
-        var t = localStorage.getItem('theme');
-        var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-        if (dark) document.documentElement.classList.add('dark');
-      } catch (e) {}
-    </script>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;700&family=Rozha+One&display=swap"
+    />
+    <link rel="stylesheet" href="/src/house/house.css" />
+    <script type="module" src="/src/house/main.ts"></script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <header class="top wrap" id="top">
+      <b>Anant Duhan</b>
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="btn" href="/resume.pdf">Resume (PDF)</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap grid">
+          <div>
+            <h1>Go on, cut the&nbsp;power.</h1>
+            <p class="lede">
+              I'm Anant, a software engineer at Bosch. I build backend systems with a backup plan. This house has one
+              too.
+            </p>
+            <div class="power">
+              <button class="switch" id="mains" role="switch" aria-checked="true" aria-label="Mains power">
+                <i></i>
+              </button>
+              <p id="status" role="status">Press the switch, then tap a room. Each one is something I built.</p>
+            </div>
+          </div>
+          <div class="house" id="house">
+            <p class="loading" id="loading">Switching the lights on…</p>
+            <canvas
+              id="c-house"
+              role="img"
+              aria-label="A three-storey house at night with its front wall cut away, showing six lit rooms and a roof terrace"
+            ></canvas>
+            <!-- main.ts puts a link on each room -->
+          </div>
+        </div>
+      </section>
+
+      <section class="room right" id="work">
+        <div class="wrap">
+          <div class="view">
+            <canvas
+              data-room="clock"
+              role="img"
+              aria-label="An office with a very large wall clock, filing cabinets and a printer"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>The sunrise on this page takes two minutes.</h2>
+            <p>
+              So did one vulnerability report at Bosch. Now it takes 13 seconds. I ran the Dependency-Track calls in
+              parallel, capped how many run at once and reused the connections.
+            </p>
+            <div class="bars" aria-hidden="true">
+              <div class="bar">
+                <i id="bar-old"></i>
+                <p><span>Old report</span><span id="old-t"></span></p>
+              </div>
+              <div class="bar mine">
+                <i id="bar-new"></i>
+                <p><span>Mine</span><span id="new-t"></span></p>
+              </div>
+            </div>
+            <p class="say" id="clock-say"></p>
+            <button class="btn" id="again">Start the night again</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="sorting">
+        <div class="wrap">
+          <div class="view">
+            <canvas
+              data-room="sorting"
+              role="img"
+              aria-label="A sorting room with a wall of pigeonholes, a conveyor belt, and a red bin next to a blue bin"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>500+ teams on one belt.</h2>
+            <p>
+              Bosch teams used to poll and call each other directly. I co-built the Kafka pipeline that replaced that.
+              It carries about 1,000 events an hour, with retries, a dead-letter queue and ordered processing.
+            </p>
+            <button class="btn main" id="damage">Damage the next parcel</button>
+            <p class="say" id="sort-say" role="status">
+              Good parcels go in the blue bin. Damage one and see what happens to the rest.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="room right" id="lobby">
+        <div class="wrap">
+          <div class="view">
+            <canvas
+              data-room="lobby"
+              role="img"
+              aria-label="A lobby with a wall of keys, a reception desk, and a battery backup under the mains box"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>100K+ people, one sign-in.</h2>
+            <p>
+              I built single sign-on with Azure AD, passport.js and JWT. What you can open depends on your role, which
+              is checked through Microsoft Graph.
+            </p>
+            <fieldset class="badges">
+              <legend>Pick a badge and see which rooms open</legend>
+              <label><input type="radio" name="badge" value="visitor" /><span class="btn">Visitor</span></label>
+              <label><input type="radio" name="badge" value="engineer" /><span class="btn">Engineer</span></label>
+              <label><input type="radio" name="badge" value="admin" /><span class="btn">Admin</span></label>
+            </fieldset>
+            <p class="say" id="badge-say" role="status">
+              These three badges are made up for the house. The idea is the real one.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="projects">
+        <div class="wrap">
+          <div class="view">
+            <canvas
+              data-room="maison"
+              role="img"
+              aria-label="A cream shop with an arched black door marked M, two lanterns, and one lamp on a plinth"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>One lamp left. Two buyers.</h2>
+            <p>
+              MAISON is an online store I built and run, with Cashfree payments, returns, refunds and invoices.
+              Checkout holds stock with one atomic update, so the last item can't be sold twice.
+            </p>
+            <div class="buyers">
+              <button class="btn main" id="buy-a">Buyer A</button>
+              <button class="btn main" id="buy-b">Buyer B</button>
+            </div>
+            <p class="say" id="race-say" role="status">
+              Press both at the same moment. Two thumbs on a phone, or the A and L keys.
+            </p>
+            <div class="row">
+              <a class="btn" href="https://maisonorderplanning.in">Visit the store</a>
+              <a class="btn" href="https://github.com/AnantDuhan/MAISON-Order-Planning">Read the code</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="room right" id="kitchen">
+        <div class="wrap">
+          <div class="view tap" id="toaster-view">
+            <canvas
+              data-room="kitchen"
+              role="img"
+              aria-label="A kitchen with turquoise tiles and a big red toaster on a round table"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>I also make toast.</h2>
+            <p>
+              toastcraft is my notification library on npm, with 15 designs and no dependencies. Its Angular adapter
+              adds 11 KB gzipped to a build, where ngx-toastr adds 18.4 KB. Every message on this page is a real
+              toastcraft toast.
+            </p>
+            <button class="btn main" id="toast">Push the lever</button>
+            <p class="say" id="toast-say">Each push serves a different design.</p>
+            <div class="row">
+              <a class="btn" href="https://toastcraft.netlify.app">Try the playground</a>
+              <a class="btn" href="https://www.npmjs.com/package/toastcraft">See it on npm</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="room" id="experience">
+        <div class="wrap">
+          <div class="view">
+            <canvas
+              data-room="study"
+              role="img"
+              aria-label="A study with a desk lamp, code on a monitor and three tall stacks of notebooks"
+            ></canvas>
+          </div>
+          <div class="text">
+            <h2>1,050+ problems in the notebooks.</h2>
+            <p>That's my LeetCode count. My best contest rating is 1867, in the top 6%.</p>
+            <div class="list">
+              <div>
+                <h3>Software Engineer 1, Bosch Global Software Technologies</h3>
+                <p>
+                  Bangalore, January 2024 to now. Bosch Bravo award for two production releases in one week with zero
+                  downtime. Mentored five team members.
+                </p>
+              </div>
+              <div>
+                <h3>Software Engineer Intern, Hestabit Technologies</h3>
+                <p>
+                  Noida, June to July 2022. Built a Node.js dashboard backend, then split it into Moleculer.js
+                  microservices.
+                </p>
+              </div>
+              <div>
+                <h3>B.Tech, Computer Science and Engineering</h3>
+                <p>SRM Institute of Science and Technology, Chennai, 2019 to 2023. 8.61 CGPA.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="under" id="more">
+        <div class="wrap">
+          <h2>Also running, out of sight</h2>
+          <div class="cols">
+            <div>
+              <h3>About 10,000 people see the outage banner</h3>
+              <p>
+                Outage emails were easy to miss. Now an outage is requested on GitHub, approved by pull request and
+                shown live inside the app. <a href="/case-studies/unified-desk">Read the Unified Desk case study</a>
+              </p>
+            </div>
+            <div>
+              <h3>Thousands of report emails, no doubles</h3>
+              <p>
+                Scheduled Power BI reports go out with idempotency keys, so a job that is retried or run again never
+                sends the same email twice.
+              </p>
+            </div>
+            <div>
+              <h3>1,500+ repositories, none added by hand</h3>
+              <p>
+                A Node.js job registers each application for open-source scanning, starts the scan and assigns an
+                owner. <a href="/case-studies/fosslens">Read the FossLens case study</a>
+              </p>
+            </div>
+          </div>
+          <div class="tools">
+            <p><b>Backend</b>Java, Node.js, Express.js, REST APIs, Kafka, WebSockets</p>
+            <p><b>Distributed systems and data</b>Redis, caching, rate limiting, asynchronous processing, MongoDB</p>
+            <p><b>Frontend</b>Angular, React, TypeScript, RxJS</p>
+            <p><b>Cloud and delivery</b>AWS (S3, SES), Azure, Docker, GitHub Actions, CI/CD</p>
+            <p><b>Security</b>OAuth 2.0, JWT, WebAuthn, role-based access</p>
+            <p><b>Testing</b>JUnit, Mockito, SWTBot, Vitest</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="end" id="contact">
+      <div class="wrap">
+        <div class="roof">
+          <canvas
+            data-room="roof"
+            role="img"
+            aria-label="The roof terrace with fairy lights, washing on a line, a water tank and a ginger cat"
+          ></canvas>
+        </div>
+        <h2>Still on.</h2>
+        <p class="lede" id="end-say"></p>
+        <div class="mail">
+          <a href="mailto:aanantduhan@gmail.com">aanantduhan@gmail.com</a>
+          <button class="btn main" id="copy">Copy address</button>
+        </div>
+        <div class="links">
+          <a href="https://linkedin.com/in/anantduhan">LinkedIn</a>
+          <a href="https://github.com/AnantDuhan">GitHub</a>
+          <a href="https://leetcode.com/u/AnantDuhan_">LeetCode</a>
+          <a href="/resume.pdf">Resume (PDF)</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- The slow report and the mains, always in reach -->
+    <div class="dock" id="dock">
+      <a href="#work">
+        <span id="dock-t">Old report, 2:00 left</span>
+        <span class="track"><i id="dock-bar"></i></span>
+      </a>
+      <button class="switch" id="mains2" role="switch" aria-checked="true" aria-label="Mains power"><i></i></button>
+    </div>
   </body>
 </html>

@@ -1,77 +1,69 @@
-# Anant Duhan — Portfolio
+# Anant Duhan, portfolio
 
-Personal portfolio website built with React, TypeScript, and Tailwind CSS.
+A house in Bangalore at night, with its front wall cut away. Each room is something I built, and you can cut the power to all of it.
 
-🔗 **Live:** [anantduhan.netlify.app](https://anantduhan.netlify.app/)
+**Live:** [anantduhan.netlify.app](https://anantduhan.netlify.app/)
 
----
+## What it does
 
-## Tech Stack
+| Part of the house | What you can do | What it stands for |
+|---|---|---|
+| Mains switch | Cut the power. The battery takes over in 1.1 seconds. Losing your Wi-Fi does the same. | Failover |
+| Clock room | Watch a two-minute night. | A report I cut from 2 minutes to 13 seconds |
+| Sorting room | Damage a parcel. It gets three tries, then the red bin. | A Kafka pipeline with retries and a dead-letter queue |
+| Lobby | Pick a badge and see which rooms open. | Single sign-on with roles |
+| MAISON | Press both buyers at once and see who got the last lamp. | Atomic stock holds |
+| Kitchen | Push the lever for a real [toastcraft](https://www.npmjs.com/package/toastcraft) toast. | My notification library |
 
-| | |
-|---|---|
-| **Framework** | React 19 + TypeScript |
-| **Styling** | Tailwind CSS v3 |
-| **Animations** | Framer Motion |
-| **Icons** | Lucide React, React Icons |
-| **Build** | Vite |
-| **Deploy** | Netlify |
-
-## Features
-
-- Hero entrance animation (respects the OS "reduce motion" setting)
-- Dark / light mode that follows the system setting until the visitor picks one
-- Case studies for Unified Desk and FossLens, with inline SVG architecture diagrams
-- Featured project cards with real code excerpts
-- Keyboard focus styles, responsive mobile menu, Open Graph tags
-
-## Sections
-
-- **Hero** — intro, photo, impact stats, CTAs
-- **About** — background, focus-area cards
-- **Experience** — work history timeline
-- **Projects** — MAISON, limiter-core, Unified Desk, FossLens, PMT Reports
-- **Skills** — grouped technologies
-- **Contact** — email, LinkedIn, GitHub, limiter-core, LeetCode
-- **/case-studies/unified-desk**, **/case-studies/fosslens** — case studies
-
-## Getting Started
+## Run it
 
 ```bash
-# Clone
-git clone https://github.com/AnantDuhan/Anant-Duhan-Portfolio.git
-cd Anant-Duhan-Portfolio
-
-# Install
 npm install
-
-# Dev server
-npm run dev
-
-# Production build
+npm run dev        # the site, without /resume.pdf
+npx netlify dev    # the site with /resume.pdf
+npm run lint
 npm run build
 ```
 
-## Project Structure
+## Updating the resume
+
+A new resume needs no commit and no deploy. `/resume.pdf` is served by `netlify/functions/resume/resume.mts`, which reads the PDF from Google Drive.
+
+1. In Google Drive, right-click the resume and choose **File information → Manage versions**.
+2. Click **Upload new version** and pick the new PDF.
+
+The site shows it within five minutes. Upload a new *version*, not a new file, because the function finds the file by its ID. The file must stay shared as "Anyone with the link".
+
+If Drive fails, visitors get the last copy that worked. To see which copy was served:
+
+```bash
+curl -sI https://anantduhan.netlify.app/resume.pdf | grep -i x-resume-source
+```
+
+## Changing the site
+
+- **Text on the home page:** `index.html`.
+- **Case studies:** `src/pages/`. To add one, create its page there, an HTML file in `case-studies/`, and an entry in `src/case-studies.tsx` and `vite.config.ts`.
 
 ```
+index.html                  Home page
+404.html                    Unknown addresses
+case-studies/               One HTML file per case study
 src/
-├── assets/          # Profile photo (profile.webp)
-├── components/      # Hero, About, Projects, Skills, Experience, Contact, Footer, Navbar
-├── data/            # All content (projects, skills, experience, links)
-├── hooks/           # useTheme
-├── components/case-study/  # Shared case study layout + SVG diagram primitives
-├── pages/           # Unified Desk and FossLens case studies
-└── index.css        # Tailwind directives + gradient-text utility
-
-index.html           # Meta tags, Open Graph tags, Google Fonts
-public/_redirects    # Netlify SPA fallback for /case-studies/*
-public/resume.pdf    # Resume linked from the hero (add this file)
+├── house/                  The home page's code: TypeScript and canvas, no framework
+│   ├── view.ts             Pictures, camera and light
+│   ├── power.ts            Mains, battery and going offline
+│   ├── night.ts            The two-minute night
+│   ├── rooms/              One file per room
+│   └── pictures/           Three renders of one 3D model: night, lamps and sunrise
+├── pages/                  Case study text and diagrams, in React and Tailwind
+└── components/case-study/  Their layout and diagram parts
+netlify/functions/resume/   /resume.pdf, served from Google Drive
 ```
 
-## Customisation
+## How the lights work
 
-All content lives in `src/data/index.ts` — update projects, skills, experience, and contact links there without touching any component.
+The house is three renders of one 3D model: moonlight, the light that every lamp adds, and sunrise. `view.ts` draws the moonlit picture, then adds the lamp light back one room at a time at any brightness. That's how a single room can flicker, dim or go dark without a 3D engine.
 
 ---
 

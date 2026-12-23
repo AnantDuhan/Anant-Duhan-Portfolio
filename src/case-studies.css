@@ -1,0 +1,17 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ground font-sans text-[18px] leading-[1.6] text-cream antialiased;
+  }
+
+  :focus-visible {
+    @apply rounded outline outline-[3px] outline-offset-[3px] outline-cream;
+  }
+}

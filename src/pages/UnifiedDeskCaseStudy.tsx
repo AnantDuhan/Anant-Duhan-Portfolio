@@ -10,9 +10,9 @@ function ArchitectureDiagram() {
       caption="Simplified. Internal hostnames and platform names are omitted.">
       {/* stacked cards suggest several platforms behind one box */}
       <rect x={728} y={52} width={150} height={64} rx={12} strokeWidth={1.5}
-        className="fill-white dark:fill-dark-surface stroke-gray-300 dark:stroke-dark-border2" />
+        className="fill-ground stroke-soft/40" />
       <rect x={722} y={58} width={150} height={64} rx={12} strokeWidth={1.5}
-        className="fill-white dark:fill-dark-surface stroke-gray-300 dark:stroke-dark-border2" />
+        className="fill-ground stroke-soft/40" />
       <Box x={20}  y={64} w={160} title="Users" sub="one place to work" />
       <Box x={230} y={64} w={170} title="Unified Desk" sub="Angular frontend" accent />
       <Box x={450} y={64} w={170} title="UD backend" sub="Node.js API" />
@@ -48,7 +48,6 @@ function OutageBannerDiagram() {
 export default function UnifiedDeskCaseStudy() {
   return (
     <CaseStudyLayout
-      eyebrow="// case study · Bosch internal"
       title="Unified Desk: one front door for five platforms"
       intro={
         <p>
