@@ -1,14 +1,11 @@
 import { CaseStudyLayout, Section, CodeBlock } from '../components/case-study/CaseStudyLayout'
 import { Diagram, Box, Arrow, Lifeline, Message } from '../components/case-study/diagram'
+import { button, textLink } from '../components/case-study/styles'
 import storePicture from './maison-store.webp'
 
 const repo = 'https://github.com/AnantDuhan/MAISON-Order-Planning'
 // One fixed version of the code, so each link keeps opening the test it names.
 const code = `${repo}/blob/7d7a775dbe6282686da9addae18429cbfd0d094c/backend`
-
-const textLink = 'underline decoration-[1.5px] underline-offset-[0.2em] hover:text-amber'
-const button = `inline-flex min-h-[48px] items-center rounded-[10px] border-2 border-cream px-5 text-[17px] font-bold
-  hover:bg-cream hover:text-ground`
 
 function ArchitectureDiagram() {
   return (
@@ -259,7 +256,7 @@ export default function MaisonCaseStudy() {
       }
       stack={['React', 'Redux', 'Node.js', 'Express', 'MongoDB', 'Redis', 'Cashfree', 'Socket.IO', 'AWS S3', 'Gemini',
         'Docker', 'GitHub Actions', 'Netlify', 'Render']}
-      next={{ label: 'Unified Desk: one front door for five platforms', href: '/case-studies/unified-desk' }}>
+      next={{ label: 'toastcraft: measured, not claimed', href: '/case-studies/toastcraft' }}>
 
       <figure>
         <img src={storePicture} width={1550} height={775} className="h-auto w-full rounded-[14px]"

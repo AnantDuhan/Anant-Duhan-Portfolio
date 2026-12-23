@@ -1,7 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 // Only the case studies use Tailwind. The home page has its own stylesheet, src/house/house.css.
 export default {
-  content: ['./case-studies/*.html', './src/case-studies.tsx', './src/{components,pages}/**/*.tsx'],
+  future: { hoverOnlyWhenSupported: true }, // on touch screens a hover state would stick after a tap
+  content: ['./case-studies/*.html', './src/case-studies.tsx', './src/{components,pages}/**/*.{ts,tsx}'],
   theme: {
     extend: {
       fontFamily: {

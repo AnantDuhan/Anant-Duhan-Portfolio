@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { button, textLink } from './styles'
 
 const NAV = [
   { label: 'Work', href: '/#work' },
@@ -8,7 +9,6 @@ const NAV = [
 ]
 
 const gutter = 'px-[clamp(18px,5vw,88px)]'
-const textLink = 'underline decoration-[1.5px] underline-offset-[0.2em] hover:text-amber'
 
 export function CaseStudyLayout({ about, title, intro, stack, next, children }: {
   about: string
@@ -29,11 +29,7 @@ export function CaseStudyLayout({ about, title, intro, stack, next, children }: 
             </a>
           ))}
         </nav>
-        <a href="/resume.pdf"
-          className="inline-flex min-h-[48px] items-center rounded-[10px] border-2 border-cream px-5 text-[17px] font-bold
-            hover:bg-cream hover:text-ground">
-          Resume (PDF)
-        </a>
+        <a href="/resume.pdf" className={button}>Resume (PDF)</a>
       </header>
 
       <main className={`pb-20 pt-10 lg:pt-20 ${gutter}`}>

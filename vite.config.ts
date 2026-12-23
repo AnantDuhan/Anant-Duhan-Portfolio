@@ -11,6 +11,7 @@ export default defineConfig({
         'index.html',
         '404.html',
         'case-studies/maison.html',
+        'case-studies/toastcraft.html',
         'case-studies/unified-desk.html',
         'case-studies/fosslens.html',
       ],
