@@ -45,6 +45,43 @@ function OutageBannerDiagram() {
   )
 }
 
+function ScalingDiagram() {
+  return (
+    <Diagram
+      title="The plan to scale Unified Desk"
+      desc="The API puts tickets on Kafka and a ticket worker passes them to the CitiBot API and the five platforms. A sync worker copies ticket status back into MongoDB, which the API reads. An outage listener shares banners through Redis, and AI answers run as a separate service. Tracing covers every part."
+      viewBox="0 0 900 604" minWidth={720}
+      caption="The plan, not the system that runs today. Highlighted parts are new.">
+      <Box x={325} y={16} w={250} h={48} title="Angular app" />
+
+      <Box x={20} y={112} w={250} title="Outage listener" sub="one link to GitHub" accent />
+      <Box x={325} y={112} w={250} title="API" sub="two or more copies" />
+      <Box x={630} y={112} w={250} title="AI answers" sub="slow, so kept apart" accent />
+
+      <Box x={20} y={224} w={250} title="Redis" sub="cache, sessions and outage banners" />
+      <Box x={325} y={224} w={250} title="MongoDB" sub="tickets and tool list" />
+      <Box x={630} y={224} w={250} title="Kafka" sub="ticket events" />
+
+      <Box x={325} y={336} w={250} title="Sync worker" sub="copies status back" accent />
+      <Box x={630} y={336} w={250} title="Ticket worker" sub="retries and limits" accent />
+
+      <Box x={325} y={448} w={555} h={48} title="CitiBot API and the five platforms" />
+      <Box x={20} y={540} w={860} h={48} title="Tracing and metrics across all of it" accent />
+
+      <Arrow d="M450 64 L450 108" />
+      <Arrow d="M575 144 L626 144" />
+      <Arrow d="M110 176 L110 220" />
+      <Arrow d="M400 176 L400 200 L200 200 L200 220" />
+      <Arrow d="M450 176 L450 220" />
+      <Arrow d="M500 176 L500 200 L755 200 L755 220" />
+      <Arrow d="M755 288 L755 332" />
+      <Arrow d="M755 400 L755 444" />
+      <Arrow d="M450 448 L450 404" />
+      <Arrow d="M450 336 L450 292" />
+    </Diagram>
+  )
+}
+
 export default function UnifiedDeskCaseStudy() {
   return (
     <CaseStudyLayout
@@ -56,7 +93,7 @@ export default function UnifiedDeskCaseStudy() {
           users work in one place instead of five.
         </p>
       }
-      stack={['Angular', 'TypeScript', 'Node.js', 'REST APIs', 'CitiBot API', 'GitHub Issues', 'GitHub issue forms']}
+      stack={['Angular', 'TypeScript', 'Node.js', 'MongoDB', 'Kafka', 'Redis', 'REST APIs', 'CitiBot API', 'GitHub Issues', 'GitHub issue forms']}
       next={{ label: 'FossLens: getting new vulnerabilities to the people who own the code', href: '/case-studies/fosslens' }}>
 
       <ArchitectureDiagram />
@@ -72,6 +109,47 @@ export default function UnifiedDeskCaseStudy() {
         <p>
           The request, the approval and the full history all live on the GitHub issue, and ending an outage is
           just closing it.
+        </p>
+      </Section>
+
+      <Section title="How I'd scale it next">
+        <p>
+          Unified Desk runs on MongoDB, and I've already added Kafka and Redis to it. More servers wouldn't be enough
+          on their own. Every ticket goes through the CitiBot API, so extra copies of the backend would only send it
+          more calls at once. This is the design I'd build next, around that limit.
+        </p>
+        <ScalingDiagram />
+        <ul className="list-disc space-y-3 pl-5">
+          <li>
+            <strong>Nobody waits for CitiBot.</strong> The API puts a ticket on Kafka and answers straight away. A
+            worker passes it on, with retries, a dead-letter queue and a call limit for each platform, so one slow
+            platform can't hold up the other four.
+          </li>
+          <li>
+            <strong>A retry can't create a second ticket.</strong> Each ticket gets its own ID before it's sent, so a
+            retry after a timeout can be matched to the first attempt.
+          </li>
+          <li>
+            <strong>Pages read from MongoDB.</strong> A sync worker copies ticket status back, so opening a page
+            doesn't depend on five platforms answering.
+          </li>
+          <li>
+            <strong>One process asks GitHub about outages.</strong> With several copies of the backend, each would poll
+            and they could show different banners. One listener asks, and shares the answer through Redis.
+          </li>
+          <li>
+            <strong>AI answers run on their own.</strong> They take seconds and have their own limits, and the ticket
+            form has to work when they fail.
+          </li>
+        </ul>
+        <p>
+          I'd leave out Kubernetes, an API gateway and a search engine for now. There's one API, a handful of
+          processes, and a list of tools small enough for the browser to filter.
+        </p>
+        <p>
+          Tracing comes first, because a gain needs a before number. I'd record how long the slowest 5% of ticket
+          submissions take, how far behind the queue runs and how many tickets are created twice, then change one part
+          at a time.
         </p>
       </Section>
 
