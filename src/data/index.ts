@@ -8,7 +8,7 @@ import {
 import type { IconType } from 'react-icons'
 
 export const EMAIL = 'aanantduhan@gmail.com'
-export const RESUME_URL = '../public/resume.pdf'
+export const RESUME_URL = '/resume.pdf'
 
 export const NAV_LINKS = [
   { label: 'About',      href: '/#about' },

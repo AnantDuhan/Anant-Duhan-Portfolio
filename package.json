@@ -2,7 +2,7 @@
   "name": "portfolio",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal portfolio of Anant Duhan, built with React, TypeScript, Tailwind CSS and Framer Motion.",
+  "description": "Portfolio of Anant Duhan: a house at night, where each room is something he built.",
   "keywords": [],
   "homepage": "https://github.com/AnantDuhan/Anant-Duhan-Portfolio#readme",
   "bugs": {
@@ -21,14 +21,14 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "framer-motion": "^13.4.0",
-    "lucide-react": "^1.47.0",
+    "@netlify/blobs": "^11.1.15",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "react-icons": "^5.7.0"
+    "toastcraft": "^0.3.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@netlify/functions": "^7.1.1",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
